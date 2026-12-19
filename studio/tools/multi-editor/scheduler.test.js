@@ -6,6 +6,9 @@ import { extractFilenameDate, mostCommonFileDate } from './src/fileDates.js';
 
 const base = parseLocalDate('2025-01-01T00:00:00.000');
 const scheduleDate = '2025-01-01';
+test('clearing a timetable slot leaves following hours unchanged',()=>{
+  assert.deepEqual(shiftSubsequentSlotsForHourChange(['06:10:04.007','07:10:04.169'],0,''),['','07:10:04.169']);
+});
 
 function timeAt(offsetMs) {
   const date = new Date(base + offsetMs);

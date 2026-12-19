@@ -25,6 +25,7 @@ function normalizedTime(value) {
 }
 
 export function shiftSubsequentSlotsForHourChange(slots, editedIndex, nextValue) {
+  if(nextValue==='')return slots.map((value,index)=>index===editedIndex?'':value);
   const nextTime = normalizedTime(nextValue);
   const previousTime = normalizedTime(slots[editedIndex]);
   if (!nextTime) return slots;

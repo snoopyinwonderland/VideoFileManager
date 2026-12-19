@@ -22,6 +22,7 @@ Python 실행 경로를 직접 지정하려면 설치 전 `TV_CUTTER_PYTHON` 환
 Multi File Editor에는 **아침 나나 소연, 낮 수연, 낮 해린, 저녁 7시, 저녁 지원, 연합뉴스TV 주말 오전, 연합뉴스TV 주말 오후, 연합뉴스TV 아침**의 8개 시간표를 포함합니다. 총 479개 입력란의 기존 시각과 빈 칸을 보존합니다. 별도 Multi File Editor 설치는 필요 없습니다.
 
 수정한 시간표는 `studio/data/multi-editor-preferences.json`과 화면의 로컬 저장소에 보관하며 이전 파일은 `.bak`에 남습니다. 기본 시간표는 `studio/tools/multi-editor/src/default-schedules.json`에 있습니다. 날짜 변경은 적용 버튼을 눌러야 실행됩니다.
+시간표의 숫자는 생성·수정 시각 탭과 같은 기본 입력 방식으로 연속 입력합니다. 입력칸과 초점을 유지하며, Enter를 누르거나 다른 칸으로 이동하면 시각과 뒤 슬롯의 시간 이동을 반영하고 자동 저장합니다.
 
 상단 `파일 선택` 또는 `저장한 영상 가져오기`로 고른 목록을 `편집으로 / 날짜 수정으로 / 시간표로 / 스크린샷으로` 전달할 수 있습니다. 탭을 바꿔도 각 화면을 유지합니다. 연결에 실패한 탭은 다시 누르면 재시도하며 다른 프로그램이 포트를 사용하면 빈 포트로 실행합니다.
 
@@ -36,6 +37,7 @@ Multi File Editor에는 **아침 나나 소연, 낮 수연, 낮 해린, 저녁 7
 ## 검증
 
 - `npm test`: 빠른 탭 전환·실패 후 재시도, 시간표 기본값·디스크 저장·백업, 날짜 배정 규칙.
+- `npm run test:time-input`: 95개 시간표 입력란이 있는 독립 창과 통합 탭에서 실제 숫자 키 입력·초점 유지·시 변경 후 슬롯 이동을 검사합니다.
 - `.venv\Scripts\python.exe -m unittest test_analysis_queue test_app`: Cutter 대기열과 앱 동작.
 - `STUDIO_TEST_MODE=1`로 Electron을 실행하면 별도 데이터·포트에서 네 화면과 파일 전달, 임시 파일 날짜 변경, 합성 영상 스크린샷 추출을 검사합니다. 결과는 `studio/data/desktop-smoke.json`에 기록합니다.
 

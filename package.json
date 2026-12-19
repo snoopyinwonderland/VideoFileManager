@@ -12,7 +12,8 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "start": "electron studio",
-    "test": "node --test studio/test_tool_actions.cjs studio/test_tool_selection.cjs studio/tools/multi-editor/*.test.js"
+    "test": "node --test studio/test_tool_actions.cjs studio/test_tool_selection.cjs studio/tools/multi-editor/*.test.js",
+    "test:time-input": "node studio/test_time_input.mjs"
   },
   "engines": {
     "node": ">=22.12"

@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { buildTimeline, shiftSubsequentSlotsForHourChange } from './scheduler.js';
 import { mostCommonFileDate } from './fileDates.js';
 import defaultSchedules from './default-schedules.json';
+import TimeSlotInput from './TimeSlotInput.jsx';
 
 const STORAGE_KEY = 'multiple-file-date-time-editor.v1';
 const naturalName = new Intl.Collator('ko', { numeric: true, sensitivity: 'base' });
@@ -122,9 +123,10 @@ export default function App() {
     )));
   }
 
-  function updateSlot(index, value) {
-    updateSlots((slots) => shiftSubsequentSlotsForHourChange(slots, index, value));
-  }
+  const updateSlot=useCallback((index,value)=>{
+    setSchedules(current=>current.map(schedule=>schedule.id===activeId
+      ? {...schedule,slots:shiftSubsequentSlotsForHourChange(schedule.slots,index,value)} : schedule));
+  },[activeId]);
 
   function addSchedule() {
     const next = blankSchedule(schedules.length);
@@ -446,11 +448,11 @@ export default function App() {
               <div className="slot-field" key={`${activeId}-${index}`}>
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 <TimeSlotInput
-                  key={`${activeId}-${index}-${value}`}
                   value={value}
+                  index={index}
                   label={`시간표 ${index + 1}번 시각`}
                   disabled={busy}
-                  onCommit={(nextValue) => updateSlot(index, nextValue)}
+                  onCommit={updateSlot}
                 />
                 <div className="slot-actions">
                   <button className="slot-action-button" type="button" onClick={() => setCopiedTimeSlot(value)} disabled={busy || !value} aria-label={`${index + 1}번 시간 슬롯 복사`} title="시간 슬롯 복사">⧉</button>
@@ -610,24 +612,6 @@ function VideoPreview({ file, onClose }) {
       <video ref={videoRef} controls playsInline preload="metadata" />
       {playbackError && <div className="alert error">{playbackError}</div>}
     </section>
-  );
-}
-
-function TimeSlotInput({ value, label, disabled, onCommit }) {
-  function handleBlur(event) {
-    const normalized = timeFromSlot(event.currentTarget.value);
-    if (normalized !== value) onCommit(normalized);
-  }
-
-  return (
-    <input
-      aria-label={label}
-      type="time"
-      step="0.001"
-      defaultValue={value}
-      onBlur={handleBlur}
-      disabled={disabled}
-    />
   );
 }
 

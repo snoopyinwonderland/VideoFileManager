@@ -94,6 +94,7 @@ async function loadTool(tool){
 const selection=new ToolSelection(loadTool,(tool,view)=>{
   if(active&&views.has(active))win.contentView.removeChildView(views.get(active));
   active=tool;win.contentView.addChildView(view);bounds();status(`${definitions[tool].label} · 이 PC에서 처리합니다`);deliver(tool);
+  view.webContents.focus();
 });
 const select=tool=>selection.select(tool);
 function deliver(tool){const paths=pending.get(tool);if(paths&&ready.has(tool)){views.get(tool).webContents.send('studio:files',paths);pending.delete(tool);}}
@@ -140,6 +141,7 @@ async function create(){
   win.webContents.on('before-input-event',reloadKeys);
   win.webContents.on('will-navigate',(event,url)=>{if(url!==require('node:url').pathToFileURL(path.join(root,'shell.html')).href)event.preventDefault();});
   win.on('resize',bounds);
+  win.on('focus',()=>views.get(active)?.webContents.focus());
   await win.loadFile(path.join(root,'shell.html'));
   await select('cutter');
   if(process.env.STUDIO_TEST_MODE!=='1'){
