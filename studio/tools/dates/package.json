@@ -1,0 +1,22 @@
+{
+  "name": "file-date-tool",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.js --dev",
+    "build": "vite build",
+    "desktop": "electron electron/main.cjs",
+    "start": "node scripts/start-production.js"
+  },
+  "dependencies": {
+    "electron": "43.2.0",
+    "express": "^4.19.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.3",
+    "vite": "^8.1.4"
+  }
+}

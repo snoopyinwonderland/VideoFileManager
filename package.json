@@ -1,0 +1,23 @@
+{
+  "name": "video-file-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Four local Windows video archive tools in one desktop workspace",
+  "workspaces": [
+    "studio",
+    "studio/tools/dates",
+    "studio/tools/multi-editor",
+    "studio/tools/capture"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "start": "electron studio",
+    "test": "node --test studio/test_tool_actions.cjs studio/test_tool_selection.cjs studio/tools/multi-editor/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "allowScripts": {
+    "ffmpeg-static@5.3.0": true
+  }
+}

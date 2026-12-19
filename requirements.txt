@@ -1,0 +1,5 @@
+opencv-python-headless==4.11.0.86
+sherpa-onnx==1.13.8
+imageio-ffmpeg==0.6.0
+pillow==12.3.0
+numpy>=2.0,<3
