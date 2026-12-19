@@ -119,7 +119,7 @@ ipcMain.on('studio:accepted',(event,count)=>{for(const [tool,view] of views)if(v
 async function stop(){
   shuttingDown=true;
   if(children.has('cutter')){
-    const state=await fetch(`${baseURL('cutter')}/api/state`,{signal:AbortSignal.timeout(3000)}).then(r=>r.json()).catch(()=>null);
+    const state=await fetch(`${baseURL('cutter')}/api/state`,{signal:AbortSignal.timeout(30000)}).then(r=>r.json()).catch(()=>null);
     if(state)await fetch(`${baseURL('cutter')}/api/shutdown`,{method:'POST',headers:{'Content-Type':'application/json','X-Local-Token':state.token},body:'{}'}).catch(()=>{});
     for(let i=0;i<60&&await health('cutter');i++)await new Promise(r=>setTimeout(r,250));
     if(await health('cutter')){shuttingDown=false;throw new Error('중간 저장이 진행 중입니다. 잠시 후 다시 종료해 주세요.');}
