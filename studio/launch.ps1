@@ -17,8 +17,9 @@ function Get-ReadyWindow {
   try {
     $ready=Get-Content -LiteralPath $readyPath -Raw -Encoding UTF8 | ConvertFrom-Json
     $readyProcess=Get-Process -Id ([int]$ready.pid) -ErrorAction Stop
-    $readyTime=[DateTimeOffset]::Parse($ready.started).UtcDateTime
-    if ($ready.visible -and $readyProcess.ProcessName -eq 'electron' -and $readyProcess.MainWindowHandle -ne 0 -and [Math]::Abs(($readyProcess.StartTime.ToUniversalTime()-$readyTime).TotalSeconds) -lt 120) {
+    # Compare the actual window and executable. Process StartTime can use a
+    # different timezone from JavaScript timestamps on some Windows hosts.
+    if ($ready.visible -and $readyProcess.ProcessName -eq 'electron' -and $readyProcess.MainWindowHandle -ne 0 -and $readyProcess.Path -eq $electronPath -and $readyProcess.MainWindowTitle -eq $ready.title) {
       return $ready
     }
   } catch { }
